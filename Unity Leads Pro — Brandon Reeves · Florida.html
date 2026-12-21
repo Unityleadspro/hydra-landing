@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unity Leads Pro — Brandon Reeves · Florida</title>
+  <meta name="description" content="Field-tested underground utility bid checks, local trade lead audits, and practical tools by Brandon Reeves in Florida." />
+  <style>
+    :root {
+      --bg: #0b1117;
+      --bg-alt: #0f1720;
+      --surface: #131d27;
+      --surface-hover: #172330;
+      --surface-muted: #10171f;
+      --border: #233242;
+      --border-strong: #32475e;
+      --text: #f1f5f9;
+      --text-secondary: #b4c2d1;
+      --text-muted: #7f92a6;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(245, 158, 11, 0.36);
+      --cyan: #22d3ee;
+      --cyan-bright: #67e8f9;
+      --cyan-soft: rgba(34, 211, 238, 0.10);
+      --cyan-border: rgba(34, 211, 238, 0.34);
+      --slate-btn: #1c2937;
+      --slate-btn-hover: #243547;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 42% at 50% -10%, rgba(34, 211, 238, 0.08), transparent 65%),
+        radial-gradient(ellipse 55% 35% at 88% 8%, rgba(245, 158, 11, 0.07), transparent 60%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Focus visibility */
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    /* Top Nav */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 23, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(35, 50, 66, 0.85);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 66px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #162230, #0d151d);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-link {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 7px 11px;
+      border-radius: 8px;
+      transition: color 0.16s ease, background-color 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-cta {
+      margin-left: 6px;
+      padding: 7px 13px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 8px;
+      color: #0b1117;
+      background: var(--amber);
+      transition: background-color 0.16s ease, transform 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .nav-cta:hover {
+      background: var(--amber-bright);
+    }
+
+    .menu-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .mobile-menu {
+      display: none;
+      border-top: 1px solid var(--border);
+      padding: 12px 0 16px;
+    }
+
+    .mobile-menu.open {
+      display: block;
+    }
+
+    .mobile-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mobile-menu .nav-link {
+      padding: 10px 12px;
+      font-size: 0.94rem;
+    }
+
+    .mobile-menu .nav-cta {
+      margin: 8px 0 0;
+      text-align: center;
+      padding: 11px 14px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 64px 0 52px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+      letter-spacing: 0.02em;
+    }
+
+    .eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.95rem, 4.1vw, 3rem);
+      font-weight: 800;
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      max-width: 19ch;
+      color: #ffffff;
+    }
+
+    @media (min-width: 820px) {
+      .hero h1 {
+        max-width: 24ch;
+      }
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: clamp(1rem, 1.8vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 19px;
+      border-radius: var(--radius-sm);
+      font-size: 0.93rem;
+      font-weight: 650;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.12s ease;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #0b1117;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-bright);
+    }
+
+    .btn-cyan {
+      background: var(--cyan);
+      color: #06131a;
+    }
+
+    .btn-cyan:hover {
+      background: var(--cyan-bright);
+    }
+
+    .btn-secondary {
+      background: var(--slate-btn);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      background: var(--slate-btn-hover);
+      border-color: #46607d;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(35, 50, 66, 0.8);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .hero-meta-item svg {
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    /* Sections */
+    .section {
+      padding: 44px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin: 0 0 6px;
+    }
+
+    .section-kicker.amber {
+      color: var(--amber);
+    }
+
+    .section-kicker.muted {
+      color: var(--text-muted);
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(1.38rem, 2.6vw, 1.75rem);
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+
+    .section-desc {
+      margin: 6px 0 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      max-width: 62ch;
+    }
+
+    /* Primary Services Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--amber);
+    }
+
+    .service-card.cyan::before {
+      background: var(--cyan);
+    }
+
+    .service-card:hover {
+      background: var(--surface-hover);
+      border-color: var(--border-strong);
+    }
+
+    .card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .service-card.cyan .card-tag {
+      color: var(--cyan-bright);
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+    }
+
+    .price-pill {
+      font-family: var(--font-mono);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .service-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.24rem;
+      font-weight: 740;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: #ffffff;
+    }
+
+    .service-audience {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .service-copy {
+      margin: 0 0 18px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0 0 24px;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: #d6e0ea;
+    }
+
+    .check-list svg {
+      margin-top: 3px;
+      flex-shrink: 0;
+      color: var(--amber);
+    }
+
+    .service-card.cyan .check-list svg {
+      color: var(--cyan);
+    }
+
+    .service-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .service-card .btn {
+      width: 100%;
+    }
+
+    .btn-cashapp {
+      background: rgba(0, 214, 50, 0.08);
+      color: #6ee7a0;
+      border-color: rgba(0, 214, 50, 0.34);
+    }
+
+    .btn-cashapp:hover {
+      background: rgba(0, 214, 50, 0.16);
+      border-color: rgba(0, 214, 50, 0.56);
+      color: #a7f3c9;
+    }
+
+    .service-pay-note {
+      margin: 10px 0 0;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+    }
+
+    /* Free Field Tool Strip */
+    .tool-strip {
+      background: linear-gradient(135deg, rgba(19, 29, 39, 0.98), rgba(14, 24, 34, 0.98));
+      border: 1px solid var(--cyan-border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .tool-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--cyan-bright);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      padding: 4px 9px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    .tool-strip h3 {
+      margin: 0 0 8px;
+      font-size: clamp(1.18rem, 2.2vw, 1.4rem);
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: #fff;
+    }
+
+    .tool-strip p {
+      margin: 0 0 14px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      max-width: 60ch;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: #d7e4f0;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .deploy-note {
+      margin: 0;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .deploy-note code {
+      font-family: var(--font-mono);
+      color: var(--cyan-bright);
+      background: rgba(34, 211, 238, 0.08);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .tool-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+      min-width: 210px;
+    }
+
+    /* Digital Guides Grid */
+    .guides-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .guide-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 21px;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .guide-card:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-hover);
+    }
+
+    .guide-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .guide-price {
+      font-family: var(--font-mono);
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--amber-bright);
+      white-space: nowrap;
+    }
+
+    .guide-status {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .guide-status.live {
+      color: var(--cyan-bright);
+      border-color: var(--cyan-border);
+      background: var(--cyan-soft);
+    }
+
+    .guide-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #fff;
+    }
+
+    .guide-card p {
+      margin: 0 0 18px;
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      flex-grow: 1;
+    }
+
+    .guide-card .btn {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+    }
+
+    /* Config Drawer */
+    .config-drawer {
+      margin-top: 16px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .config-drawer summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .config-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .config-drawer summary:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .summary-chevron {
+      transition: transform 0.18s ease;
+    }
+
+    .config-drawer[open] .summary-chevron {
+      transform: rotate(180deg);
+    }
+
+    .config-body {
+      border-top: 1px solid var(--border);
+      padding: 14px 16px 16px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    .config-body p {
+      margin: 0 0 10px;
+    }
+
+    .code-box {
+      position: relative;
+      background: #080d12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0 0 10px;
+    }
+
+    .config-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Below-the-fold separated side project */
+    .side-project-section {
+      padding: 64px 0 56px;
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+
+    .side-card {
+      background: rgba(16, 23, 31, 0.72);
+      border: 1px solid rgba(35, 50, 66, 0.9);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .side-card-content {
+      max-width: 60ch;
+    }
+
+    .side-card h3 {
+      margin: 0 0 6px;
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .side-card p {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .disclosure {
+      margin: 0;
+      font-size: 0.78rem;
+      color: #6b7f94;
+      font-style: italic;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: #080d12;
+      padding: 28px 0 36px;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+    }
+
+    .footer-brand {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-link {
+      color: var(--text-secondary);
+      transition: color 0.15s ease;
+    }
+
+    .footer-link:hover {
+      color: var(--cyan-bright);
+    }
+
+    .footer-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .footer-btn:hover {
+      background: var(--surface-hover);
+      border-color: var(--amber-border);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(5, 9, 13, 0.78);
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 28px 60px -18px rgba(0, 0, 0, 0.85);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 750;
+      color: #fff;
+    }
+
+    .modal-close {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+      border-color: var(--border-strong);
+    }
+
+    .step-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 18px;
+      display: grid;
+      gap: 11px;
+    }
+
+    .step-list li {
+      display: flex;
+      gap: 11px;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-bright);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .step-list strong {
+      color: #f1f5f9;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(16px);
+      background: #172330;
+      color: #f8fafc;
+      border: 1px solid var(--cyan-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.8);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 80;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .tool-actions {
+        min-width: 0;
+      }
+
+      .guides-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 44px 0 36px;
+      }
+
+      .section {
+        padding: 34px 0;
+      }
+
+      .guides-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-card,
+      .tool-strip,
+      .side-card {
+        padding: 20px;
+      }
+
+      .side-project-section {
+        padding: 48px 0 40px;
+      }
+
+      .hero-actions .btn {
+        flex: 1 1 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#top" class="brand" aria-label="Unity Leads Pro Home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <path d="M4 17L12 5L20 17" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M8.2 17L12 11.2L15.8 17" stroke="#22d3ee" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Unity Leads Pro</span>
+            <span class="brand-sub">Brandon Reeves · Florida</span>
+          </div>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#field-tool" class="nav-link">Free Tool</a>
+          <a href="#guides" class="nav-link">Guides</a>
+          <a href="#lights-out-ready" class="nav-link">Lights Out Ready</a>
+          <a href="mailto:unityleadspro@gmail.com?subject=Unity%20Leads%20Pro%20Inquiry" class="nav-cta">Email Brandon</a>
+        </nav>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation">
+        <div class="mobile-menu-list">
+          <a href="#services" class="nav-link">Services</a>
+          <a href="#field-tool" class="nav-link">Free Field Tool</a>
+          <a href="#guides" class="nav-link">Digital Guides</a>
+          <a href="#lights-out-ready" class="nav-link">Lights Out Ready</a>
+          <a href="mailto:unityleadspro@gmail.com?subject=Unity%20Leads%20Pro%20Inquiry" class="nav-cta">Email Brandon</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Brandon Reeves · Florida</span>
+        </div>
+
+        <h1>Field-tested underground utility bid checks, local trade lead audits, and practical tools.</h1>
+
+        <p class="hero-lead">
+          Direct, 1-page reviews built for Florida utility estimators and local service trades—grounded in 13 years of underground utility field experience.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-amber" id="heroEmailBtn" href="mailto:unityleadspro@gmail.com?subject=Unity%20Leads%20Pro%20Inquiry">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            Email Brandon
+          </a>
+          <a class="btn btn-secondary" href="#services">
+            See Services
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 5v14"></path>
+              <path d="m19 12-7 7-7-7"></path>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-meta">
+          <span class="hero-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            13 yrs FL underground utility field experience
+          </span>
+          <span class="hero-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            Flat-rate 1-page reviews
+          </span>
+          <span class="hero-meta-item">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Bradenton · Sarasota · Tampa &amp; Statewide FL
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Primary Featured Services -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker amber">Services</p>
+            <h2 class="section-title">Practical, Fixed-Price Checks</h2>
+            <p class="section-desc">Clear 1-page write-ups you can use right away. No retainers or discovery-call loops.</p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <!-- Service 1 -->
+          <article class="service-card">
+            <div class="card-top-row">
+              <span class="card-tag">Utility &amp; Civil Estimating</span>
+              <span class="price-pill">$50</span>
+            </div>
+            <h3>FL Underground-Utility Bid-Packet QA Check</h3>
+            <p class="service-audience">For Florida utility &amp; civil estimators</p>
+            <p class="service-copy">
+              Fast 1-page review of addenda, bond/insurance requirements, key pipe/pay items, and flagged field risks. Backed by 13 years of FL underground utility field experience.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Addenda check so missed revisions don't skew your number</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Bond and insurance requirement summary</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Key pipe, bedding, and pay item callouts</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Flagged field risks before submission</span>
+              </li>
+            </ul>
+            <div class="service-actions">
+              <a class="btn btn-amber" href="mailto:unityleadspro@gmail.com?subject=%2450%20Bid-Packet%20QA%20Check">
+                Request $50 Bid Check
+              </a>
+              <a class="btn btn-cashapp" id="cashApp50Link" href="https://cash.app/$brunity/50" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="2" x2="12" y2="22"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Pay $50 via Cash App ($brunity)
+              </a>
+            </div>
+            <p class="service-pay-note">Send project packet or site URL by email to unityleadspro@gmail.com after paying, or email first to confirm scope.</p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="service-card cyan">
+            <div class="card-top-row">
+              <span class="card-tag">Local Service Trades</span>
+              <span class="price-pill">$35</span>
+            </div>
+            <h3>Local Trade Lead-Leak Check</h3>
+            <p class="service-audience">For Bradenton, Sarasota, and Tampa service trades</p>
+            <p class="service-copy">
+              1-page practical teardown of your website, mobile CTA flow, and Google listing showing where inbound calls slip away.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Homepage and service-page friction points</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Mobile tap-to-call and quote CTA flow check</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Google Business listing completeness review</span>
+              </li>
+              <li>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Plain-English fix list prioritized by effort</span>
+              </li>
+            </ul>
+            <div class="service-actions">
+              <a class="btn btn-cyan" href="mailto:unityleadspro@gmail.com?subject=%2435%20Lead-Leak%20Check">
+                Request $35 Lead Check
+              </a>
+              <a class="btn btn-cashapp" id="cashApp35Link" href="https://cash.app/$brunity/35" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="2" x2="12" y2="22"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                Pay $35 via Cash App ($brunity)
+              </a>
+            </div>
+            <p class="service-pay-note">Send project packet or site URL by email to unityleadspro@gmail.com after paying, or email first to confirm scope.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Free Field Tool Strip -->
+    <section class="section" id="field-tool">
+      <div class="container">
+        <div class="tool-strip">
+          <div>
+            <span class="tool-badge">Free Field Tool · Dropping Next</span>
+            <h3>FL Underground Utility Trench &amp; Bedding Calculator</h3>
+            <p>
+              Browser-based trench estimating tool built for Florida field crews and estimators—zero logins, zero installs.
+            </p>
+            <div class="chip-row" aria-label="Calculator capabilities">
+              <span class="chip">Bank / Loose CY</span>
+              <span class="chip">OSHA Type A/B/C Soil Sloping</span>
+              <span class="chip">#57 Stone Bedding</span>
+              <span class="chip">Spoil Truckloads</span>
+              <span class="chip">Crew-Day Estimator</span>
+            </div>
+            <p class="deploy-note">
+              Coming next: <code>fl-trench-calculator.html</code> will go live right here as a standalone browser tool. Email Brandon if you want early access.
+            </p>
+          </div>
+          <div class="tool-actions">
+            <a class="btn btn-secondary" id="calculatorLink" href="mailto:unityleadspro@gmail.com?subject=FL%20Trench%20Calculator%20Early%20Access">
+              Calculator Dropping Next
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Digital Guides & Toolkits -->
+    <section class="section" id="guides">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">Digital Guides &amp; Toolkits</p>
+            <h2 class="section-title">Self-Serve Guides</h2>
+            <p class="section-desc">Structured playbooks and checklists. Live Stripe checkout links are wired directly into <code>SITE_CONFIG</code>.</p>
+          </div>
+        </div>
+
+        <div class="guides-grid">
+          <article class="guide-card" id="lead-flow-audit">
+            <div class="guide-header">
+              <span class="guide-price">$47</span>
+              <span class="guide-status live" data-status-for="leadFlowAudit">Live</span>
+            </div>
+            <h3>Lead Flow Audit Report — $47</h3>
+            <p>
+              Step-by-step audit framework for reviewing landing pages, mobile forms, call routing, and follow-up speed so service businesses stop leaking inquiries.
+            </p>
+            <a class="btn btn-amber" data-product-key="leadFlowAudit" href="https://buy.stripe.com/6oU9AU4Jx6zY8U0d6LdnW06" target="_blank" rel="noopener noreferrer">
+              Get Report — $47
+            </a>
+          </article>
+
+          <article class="guide-card" id="ai-affiliate-blueprint">
+            <div class="guide-header">
+              <span class="guide-price">$27</span>
+              <span class="guide-status live" data-status-for="aiAffiliateBlueprint">Live</span>
+            </div>
+            <h3>AI Affiliate Blueprint 2026 — $27</h3>
+            <p>
+              Practical setup guide for researching offers, structuring helpful comparison content, and keeping lean affiliate workflows compliant and organized.
+            </p>
+            <a class="btn btn-amber" data-product-key="aiAffiliateBlueprint" href="https://buy.stripe.com/7sYbJ23FtaQeeekd6LdnW02" target="_blank" rel="noopener noreferrer">
+              Get Blueprint — $27
+            </a>
+          </article>
+
+          <article class="guide-card" id="automation-toolkit">
+            <div class="guide-header">
+              <span class="guide-price">$47</span>
+              <span class="guide-status live" data-status-for="automationToolkit">Live</span>
+            </div>
+            <h3>Passive Income Automation Toolkit — $47</h3>
+            <p>
+              Reusable templates and simple task checklists designed to cut down repetitive publishing, tracking, and routine lead-routing chores.
+            </p>
+            <a class="btn btn-amber" data-product-key="automationToolkit" href="https://buy.stripe.com/3cI9AU0thf6ufio2s7dnW03" target="_blank" rel="noopener noreferrer">
+              Get Toolkit — $47
+            </a>
+          </article>
+        </div>
+
+        <!-- Tiny Collapsible Config Guide -->
+        <details class="config-drawer" id="configDrawer">
+          <summary>
+            <span class="summary-left">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+              <span>Customize Links (10-second <code>SITE_CONFIG</code> edit before deploy)</span>
+            </span>
+            <svg class="summary-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </summary>
+          <div class="config-body">
+            <p>
+              Paste your live Stripe Payment Links and calculator URL into <code>SITE_CONFIG</code> at the top of the <code>&lt;script&gt;</code> tag in this file. Buttons update automatically once a real <code>https://</code> link is set.
+            </p>
+            <pre class="code-box" id="configPreview"></pre>
+            <div class="config-actions">
+              <span style="font-size: 0.78rem; color: var(--text-muted);">No database, no build step, $0 hosting.</span>
+              <button type="button" class="footer-btn" id="copyConfigBtn">Copy SITE_CONFIG Snippet</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Separated Side Project (Below the fold) -->
+    <section class="side-project-section" id="lights-out-ready">
+      <div class="container">
+        <div class="side-card">
+          <div class="side-card-content">
+            <p class="section-kicker muted" style="margin-bottom: 4px;">Side Project</p>
+            <h3>Lights Out Ready</h3>
+            <p>
+              Practical household emergency-preparedness checklists and YouTube videos focused on basic outage readiness—flashlights, backup power basics, water storage, and calm planning.
+            </p>
+            <p class="disclosure">
+              Some links on our checklist guide may earn a commission at no extra cost to you.
+            </p>
+          </div>
+          <div>
+            <a
+              class="btn btn-ghost"
+              id="youtubeSideLink"
+              href="https://www.youtube.com/channel/UCdglcW7kPTiHMRyL5EKdNFg"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"></path>
+                <path d="m10 15 5-3-5-3z"></path>
+              </svg>
+              Visit YouTube Channel
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-meta">
+          <span class="footer-brand">Unity Leads Pro</span>
+          <span>Brandon Reeves · Florida</span>
+          <a class="footer-link" href="mailto:unityleadspro@gmail.com">unityleadspro@gmail.com</a>
+          <a class="footer-link" id="footerCashAppLink" href="https://cash.app/$brunity" target="_blank" rel="noopener noreferrer">Cash App: $brunity</a>
+        </div>
+
+        <div class="footer-links">
+          <a
+            class="footer-link"
+            href="https://www.youtube.com/channel/UCdglcW7kPTiHMRyL5EKdNFg"
+            target="_blank"
+            rel="noopener noreferrer"
+          >YouTube</a>
+          <button type="button" class="footer-btn" id="openDeployModalBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            Copy Deploy Checklist
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Deploy Checklist Modal -->
+  <div class="modal-backdrop" id="deployModal" role="dialog" aria-modal="true" aria-labelledby="deployModalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="deployModalTitle">3-Step Free Hosting Deploy Checklist</h3>
+        <button type="button" class="modal-close" id="closeDeployModalBtn" aria-label="Close modal">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <ol class="step-list">
+        <li>
+          <span class="step-num">1</span>
+          <span><strong>Paste live URLs:</strong> Open <code>unity-leads-pro-hub.html</code> and update <code>SITE_CONFIG</code> at the top of the <code>&lt;script&gt;</code> block with your Stripe Payment Links and calculator path.</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span><strong>Upload both files together:</strong> Put <code>unity-leads-pro-hub.html</code> (rename a copy to <code>index.html</code> for the root URL) and <code>fl-trench-calculator.html</code> in the same repo or folder.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span><strong>Enable free Pages:</strong> Turn on <strong>GitHub Pages</strong> (Settings → Pages → Deploy from branch) or drag the folder directly into <strong>Cloudflare Pages</strong>. $0/month, no build step.</span>
+        </li>
+      </ol>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cancelDeployBtn" style="padding: 9px 14px; font-size: 0.85rem;">Close</button>
+        <button type="button" class="btn btn-amber" id="copyChecklistBtn" style="padding: 9px 14px; font-size: 0.85rem;">Copy Checklist Text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* =====================================================================
+       SITE_CONFIG — Paste your live Stripe Payment Links & URLs here
+       before deploying to GitHub Pages or Cloudflare Pages.
+       Leave a Stripe URL as "#..." to keep the "Add Stripe link" label.
+       ===================================================================== */
+    const SITE_CONFIG = {
+      email: "unityleadspro@gmail.com",
+      cashApp: "https://cash.app/$brunity",
+      youtubeChannelUrl: "https://www.youtube.com/channel/UCdglcW7kPTiHMRyL5EKdNFg",
+      trenchCalculatorUrl: "mailto:unityleadspro@gmail.com?subject=FL%20Trench%20Calculator%20Early%20Access",
+      stripeLinks: {
+        leadFlowAudit: "https://buy.stripe.com/6oU9AU4Jx6zY8U0d6LdnW06",
+        aiAffiliateBlueprint: "https://buy.stripe.com/7sYbJ23FtaQeeekd6LdnW02",
+        automationToolkit: "https://buy.stripe.com/3cI9AU0thf6ufio2s7dnW03"
+      }
+    };
+
+    const DEPLOY_CHECKLIST_TEXT = [
+      "Unity Leads Pro — 3-Step Free Hosting Deploy Checklist",
+      "1. Update SITE_CONFIG at the top of <script> in unity-leads-pro-hub.html with your live Stripe Payment Links and calculator URL.",
+      "2. Place unity-leads-pro-hub.html (rename or copy to index.html for the root URL) and fl-trench-calculator.html in the same folder or repo.",
+      "3. Deploy at $0 via GitHub Pages (Settings > Pages > Deploy from branch) or drag the folder into Cloudflare Pages."
+    ].join("\n");
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2800);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(successMsg);
+          return;
+        }
+      } catch (e) {
+        // Fall through to legacy copy fallback
+      }
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("Copy blocked—select the text manually.");
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // Apply SITE_CONFIG to links & product buttons
+    function applySiteConfig() {
+      const calcLink = document.getElementById("calculatorLink");
+      if (calcLink && SITE_CONFIG.trenchCalculatorUrl) {
+        calcLink.setAttribute("href", SITE_CONFIG.trenchCalculatorUrl);
+      }
+
+      const ytLink = document.getElementById("youtubeSideLink");
+      if (ytLink && SITE_CONFIG.youtubeChannelUrl) {
+        ytLink.setAttribute("href", SITE_CONFIG.youtubeChannelUrl);
+      }
+
+      if (SITE_CONFIG.cashApp) {
+        const base = SITE_CONFIG.cashApp.replace(/\/+$/, "");
+        const ca50 = document.getElementById("cashApp50Link");
+        const ca35 = document.getElementById("cashApp35Link");
+        const caFoot = document.getElementById("footerCashAppLink");
+        if (ca50) ca50.setAttribute("href", `${base}/50`);
+        if (ca35) ca35.setAttribute("href", `${base}/35`);
+        if (caFoot) caFoot.setAttribute("href", base);
+      }
+
+      const productLabels = {
+        leadFlowAudit: "Get Report — $47",
+        aiAffiliateBlueprint: "Get Blueprint — $27",
+        automationToolkit: "Get Toolkit — $47"
+      };
+
+      Object.entries(SITE_CONFIG.stripeLinks).forEach(([key, url]) => {
+        const btn = document.querySelector(`[data-product-key="${key}"]`);
+        const statusBadge = document.querySelector(`[data-status-for="${key}"]`);
+        if (!btn) return;
+
+        const isLive = typeof url === "string" && /^https?:\/\//i.test(url.trim());
+        btn.setAttribute("href", url || "#");
+
+        if (isLive) {
+          btn.textContent = productLabels[key] || "Open Checkout";
+          btn.classList.remove("btn-ghost");
+          btn.classList.add("btn-amber");
+          btn.setAttribute("target", "_blank");
+          btn.setAttribute("rel", "noopener noreferrer");
+          if (statusBadge) {
+            statusBadge.textContent = "Live";
+            statusBadge.classList.add("live");
+          }
+        } else {
+          btn.textContent = "Add Stripe link";
+          btn.addEventListener("click", (e) => {
+            e.preventDefault();
+            const drawer = document.getElementById("configDrawer");
+            if (drawer) {
+              drawer.open = true;
+              drawer.scrollIntoView({ behavior: "smooth", block: "center" });
+            }
+            showToast(`Paste your Stripe URL for "${key}" in SITE_CONFIG.`);
+          });
+        }
+      });
+
+      const configPreview = document.getElementById("configPreview");
+      if (configPreview) {
+        configPreview.textContent = `const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 2)};`;
+      }
+    }
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const mobileMenu = document.getElementById("mobileMenu");
+    if (menuToggle && mobileMenu) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mobileMenu.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+      });
+      mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          mobileMenu.classList.remove("open");
+          menuToggle.setAttribute("aria-expanded", "false");
+        });
+      });
+    }
+
+    // Copy SITE_CONFIG snippet
+    const copyConfigBtn = document.getElementById("copyConfigBtn");
+    if (copyConfigBtn) {
+      copyConfigBtn.addEventListener("click", () => {
+        copyText(`const SITE_CONFIG = ${JSON.stringify(SITE_CONFIG, null, 2)};`, "SITE_CONFIG copied to clipboard.");
+      });
+    }
+
+    // Deploy Checklist Modal
+    const deployModal = document.getElementById("deployModal");
+    const openDeployModalBtn = document.getElementById("openDeployModalBtn");
+    const closeDeployModalBtn = document.getElementById("closeDeployModalBtn");
+    const cancelDeployBtn = document.getElementById("cancelDeployBtn");
+    const copyChecklistBtn = document.getElementById("copyChecklistBtn");
+
+    function closeDeployModal() {
+      deployModal.classList.remove("open");
+    }
+
+    if (openDeployModalBtn && deployModal) {
+      openDeployModalBtn.addEventListener("click", () => {
+        deployModal.classList.add("open");
+        copyText(DEPLOY_CHECKLIST_TEXT, "Deploy checklist copied.");
+      });
+    }
+    if (closeDeployModalBtn) closeDeployModalBtn.addEventListener("click", closeDeployModal);
+    if (cancelDeployBtn) cancelDeployBtn.addEventListener("click", closeDeployModal);
+    if (deployModal) {
+      deployModal.addEventListener("click", (e) => {
+        if (e.target === deployModal) closeDeployModal();
+      });
+    }
+    if (copyChecklistBtn) {
+      copyChecklistBtn.addEventListener("click", () => {
+        copyText(DEPLOY_CHECKLIST_TEXT, "Deploy checklist copied.");
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && deployModal.classList.contains("open")) {
+        closeDeployModal();
+      }
+    });
+
+    applySiteConfig();
+  </script>
+</body>
+</html>
